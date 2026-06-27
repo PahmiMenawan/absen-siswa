@@ -15,7 +15,7 @@ class IsSiswa
      */
     public function handle(Request $request, Closure $next)
     {
-        if (auth()->user()->role !== 'siswa') {
+        if (auth()->user()->role !== 'SISWA') {
             abort(403);
         }
 

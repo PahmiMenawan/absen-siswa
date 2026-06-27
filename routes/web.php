@@ -12,7 +12,7 @@ Route::get('/', function () {
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
-Route::post('/logout', [AuthController::class, 'logout']);
+Route::get('/logout', [AuthController::class, 'logout']);
 
 Route::middleware(['auth', 'isSiswa'])->group(function () {
 
@@ -20,10 +20,6 @@ Route::middleware(['auth', 'isSiswa'])->group(function () {
 
     Route::post('/absen/masuk', [PresensiController::class, 'absenMasuk']);
     Route::post('/absen/pulang', [PresensiController::class, 'absenPulang']);
-});
-
-Route::middleware(['auth', 'isAdmin'])->group(function () {
-    Route::get('/admin/presensi', [AdminController::class, 'index']);
 });
 
 Route::middleware(['auth', 'isAdmin'])->group(function () {

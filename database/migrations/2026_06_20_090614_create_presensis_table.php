@@ -19,7 +19,7 @@ return new class extends Migration
             $table->time('jam_pulang')->nullable();
             $table->timestamps();
 
-            // $table->unique(['user_id', 'tanggal']); 
+            $table->unique(['user_id', 'tanggal']); 
         });
     }
 

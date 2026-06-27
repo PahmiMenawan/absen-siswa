@@ -1,9 +1,7 @@
-<h2>Login</h2>
+@extends('base.layout')
+@section('layout', 'auth')
 
-@if(session('error'))
-    <p style="color:red">{{ session('error') }}</p>
-@endif
-
+@section('content')
 <form method="POST" action="/login">
     @csrf
 
@@ -12,3 +10,4 @@
 
     <button type="submit">Login</button>
 </form>
+@endsection

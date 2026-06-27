@@ -8,10 +8,6 @@ use Illuminate\Support\Facades\Storage;
 
 class PresensiController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-    }
     private function saveImage($base64Image)
     {
         $image = str_replace('data:image/png;base64,', '', $base64Image);
@@ -34,33 +30,35 @@ class PresensiController extends Controller
         return view('dashboard', compact('presensi'));
     }
 
-public function absenMasuk(Request $request)
-{
-    $today = now()->toDateString();
+    public function absenMasuk(Request $request)
+    {
+        $today = now()->toDateString();
 
-    if (!$request->image) {
-        return back()->with('error', 'Foto wajib diambil');
+        if (!$request->image) {
+            return back()->with('error', 'Foto wajib diambil');
+        }
+
+        $imagePath = $this->saveImage($request->image);
+        if (!$request->lat || !$request->lng) {
+            return back()->with('error', 'Lokasi wajib diaktifkan');
+        }
+        $presensi = Presensi::updateOrCreate(
+            [
+                'user_id' => auth()->id(),
+                'tanggal' => $today
+            ],
+            [
+                'jam_masuk' => now()->toTimeString(),
+                'foto_masuk' => $imagePath,
+                'lat' => $request->lat,
+                'lng' => $request->lng
+            ]
+        );
+
+        return back()->with('success', 'Absen masuk berhasil');
     }
 
-    $imagePath = $this->saveImage($request->image);
-
-    $presensi = Presensi::updateOrCreate(
-        [
-            'user_id' => auth()->id(),
-            'tanggal' => $today
-        ],
-        [
-            'jam_masuk' => now()->toTimeString(),
-            'foto_masuk' => $imagePath,
-            'lat' => $request->lat,
-            'lng' => $request->lng
-        ]
-    );
-
-    return back()->with('success', 'Absen masuk berhasil');
-}
-
-    public function absenPulang()
+    public function absenPulang(Request $request)
     {
         $today = now()->toDateString();
 
@@ -76,8 +74,15 @@ public function absenMasuk(Request $request)
             return back()->with('error', 'Sudah absen pulang');
         }
 
+        if (!$request->image) {
+            return back()->with('error', 'Foto wajib diambil');
+        }
+
+        $imagePath = $this->saveImage($request->image);
+
         $presensi->update([
-            'jam_pulang' => now()->toTimeString()
+            'jam_pulang' => now()->toTimeString(),
+            'foto_pulang' => $imagePath,
         ]);
 
         return back()->with('success', 'Absen pulang berhasil');

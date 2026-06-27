@@ -15,8 +15,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'isAdmin' => [IsAdmin::class],
-            'isSiswa' => [IsSiswa::class],
+            'isAdmin' => IsAdmin::class,
+            'isSiswa' => IsSiswa::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

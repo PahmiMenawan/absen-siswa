@@ -15,7 +15,8 @@ class IsAdmin
      */
     public function handle(Request $request, Closure $next)
     {
-        if (auth()->user()->role !== 'admin') {
+        if (auth()->user()->role !== 'ADMIN') {
+            dd(auth()->user()->role);
             abort(403);
         }
 

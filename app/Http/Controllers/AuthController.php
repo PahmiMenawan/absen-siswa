@@ -22,7 +22,7 @@ class AuthController extends Controller
 
             $user = auth()->user();
 
-            if ($user->role === 'admin') {
+            if ($user->role === 'ADMIN') {
                 return redirect('/admin/presensi');
             }
 
