@@ -9,11 +9,7 @@ use Illuminate\Database\Eloquent\Model;
     'user_id',
     'tanggal',
     'jam_masuk',
-    'jam_pulang',
     'foto_masuk',
-    'foto_pulang',
-    'lat',
-    'lng'
 ])]
 
 class Presensi extends Model
