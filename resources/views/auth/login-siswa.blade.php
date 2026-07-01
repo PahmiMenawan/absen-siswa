@@ -1,58 +1,41 @@
 @extends('base.layout')
 @section('layout', 'auth')
-@section('auth-subtitle', 'Masuk ke akun Anda')
+@section('auth-subtitle', 'Masuk dengan NIS kamu')
 
 @section('content')
 
-<form method="POST" action="/login">
+<form method="POST" action="/login/siswa">
     @csrf
 
     <div class="form-group">
-        <label class="form-label" for="email">Email</label>
+        <label class="form-label" for="nis">NIS</label>
         <div style="position: relative;">
             <span style="position: absolute; left: .875rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                    <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h0M2 9.5h20"/>
                 </svg>
             </span>
-            <input
-                class="form-input @error('email') form-input--error @enderror"
-                style="padding-left: 2.5rem;"
-                type="email"
-                id="email"
-                name="email"
-                value="{{ old('email') }}"
-                placeholder="nama@sekolah.id"
-                autocomplete="email"
-                required
-            >
+            <input class="form-input" style="padding-left: 2.5rem;"
+                type="text" id="nis" name="nis"
+                value="{{ old('nis') }}" placeholder="Nomor Induk Siswa"
+                inputmode="numeric" autocomplete="username" required>
         </div>
-        @error('email')
+        @error('nis')
             <span style="font-size: .8125rem; color: var(--danger); font-weight: 600;">{{ $message }}</span>
         @enderror
     </div>
 
     <div class="form-group">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            <label class="form-label" for="password">Password</label>
-        </div>
+        <label class="form-label" for="password">Password</label>
         <div style="position: relative;">
             <span style="position: absolute; left: .875rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                 </svg>
             </span>
-            <input
-                class="form-input @error('password') form-input--error @enderror"
-                style="padding-left: 2.5rem; padding-right: 2.75rem;"
-                type="password"
-                id="password"
-                name="password"
-                placeholder="••••••••"
-                autocomplete="current-password"
-                required
-            >
-            {{-- Toggle password visibility --}}
+            <input class="form-input" style="padding-left: 2.5rem; padding-right: 2.75rem;"
+                type="password" id="password" name="password"
+                placeholder="••••••••" autocomplete="current-password" required>
             <button type="button" onclick="togglePassword()" tabindex="-1"
                 style="position: absolute; right: .875rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); padding: 0; cursor: pointer;">
                 <svg id="eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -60,9 +43,6 @@
                 </svg>
             </button>
         </div>
-        @error('password')
-            <span style="font-size: .8125rem; color: var(--danger); font-weight: 600;">{{ $message }}</span>
-        @enderror
     </div>
 
     <button type="submit" class="btn btn-primary btn-full" style="margin-top: .5rem; height: 48px; font-size: 1rem;">

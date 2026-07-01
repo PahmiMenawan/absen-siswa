@@ -4,37 +4,68 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
+    // ── Admin ─────────────────────────────────────────────
 
-    public function showLogin()
+    public function showAdminLogin()
     {
-
-        return view('auth.login');
+        return view('auth.login-admin');
     }
 
-    public function login(Request $request)
+    public function adminLogin(Request $request)
     {
+        $request->validate([
+            'email'    => 'required|email',
+            'password' => 'required',
+        ]);
+
         $credentials = $request->only('email', 'password');
 
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt(array_merge($credentials, ['role' => 'ADMIN']))) {
+            $request->session()->regenerate();
+            return redirect('/admin/presensi');
+        }
 
-            $user = auth()->user();
+        return back()->with('error', 'Email atau password salah')->withInput();
+    }
 
-            if ($user->role === 'ADMIN') {
-                return redirect('/admin/presensi');
-            }
+    // ── Siswa ─────────────────────────────────────────────
 
+    public function showSiswaLogin()
+    {
+        return view('auth.login-siswa');
+    }
+
+    public function siswaLogin(Request $request)
+    {
+        $request->validate([
+            'nis'      => 'required|string',
+            'password' => 'required',
+        ]);
+
+        $user = \App\Models\User::where('nis', $request->nis)
+                                ->where('role', 'SISWA')
+                                ->first();
+
+        if ($user && Hash::check($request->password, $user->password)) {
+            Auth::login($user);
+            $request->session()->regenerate();
             return redirect('/dashboard');
         }
 
-        return back()->with('error', 'Email atau password salah');
+        return back()->with('error', 'NIS atau password salah')->withInput();
     }
 
-    public function logout()
+    // ── Shared ────────────────────────────────────────────
+
+    public function logout(Request $request)
     {
         Auth::logout();
-        return redirect('/login');
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect('/login/siswa');
     }
 }
