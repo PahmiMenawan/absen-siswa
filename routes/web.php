@@ -18,7 +18,7 @@ Route::post('/logout',      [AuthController::class, 'logout'])->middleware('auth
 // ── Student ────────────────────────────────────────────
 Route::middleware(['auth', 'role:SISWA'])->group(function () {
     Route::get ('/dashboard',             [PresensiController::class, 'index']);
-    Route::post('/absen/masuk',           [PresensiController::class, 'masuk']);
+    Route::post('/absen/masuk',           [PresensiController::class, 'masuk'])->name('presensi.masuk');
     Route::get ('/riwayat',               [PresensiController::class, 'riwayat']);
     Route::get ('/profil',                [ProfileController::class,  'show']);
     Route::post('/profil/ganti-password', [ProfileController::class,  'gantiPassword']);
