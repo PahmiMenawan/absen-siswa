@@ -38,7 +38,7 @@ $sudahAbsen = $presensi && $presensi->jam_masuk;
         <span class="badge {{ $terlambat ? 'badge-warning' : 'badge-success' }}">
             {{ $terlambat ? '⚠ Terlambat' : '✓ Tepat Waktu' }}
         </span>
-        @elseif(!$isHariAktif)
+       @elseif(!$isHariAktif)
         <span class="badge badge-neutral">Hari Libur</span>
         @else
         <span class="badge badge-neutral">Belum Absen</span>
