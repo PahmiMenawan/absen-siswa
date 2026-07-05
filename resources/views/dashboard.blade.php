@@ -168,58 +168,17 @@ $sudahAbsen = $presensi && $presensi->jam_masuk;
 
 @push('scripts')
 <script>
-    navigator.mediaDevices.getUserMedia({
-            video: {
-                facingMode: 'user'
-            }
-        })
-        .then(stream => {
-            document.getElementById('video').srcObject = stream;
-        })
-        .catch(() => {
-            const err = document.getElementById('camera-error');
-            if (err) err.style.display = 'flex';
-        });
+    document.addEventListener('DOMContentLoaded', function() {
+        window.initAttendanceCamera?.();
 
-    // Prevent double-submit
-    document.getElementById('form-masuk')?.addEventListener('submit', function() {
-        const btn = document.getElementById('btn-submit');
-        btn.disabled = true;
-        btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation: spin .7s linear infinite"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.18-4.5"/></svg> Memproses...`;
+        const form = document.getElementById('form-masuk');
+        form?.addEventListener('submit', function() {
+            const btn = document.getElementById('btn-absen');
+            if (btn) {
+                btn.disabled = true;
+            }
+        });
     });
-</script>
-@endpush
-@push('scripts')
-<script>
-    navigator.mediaDevices.getUserMedia({
-            video: {
-                facingMode: 'user'
-            }
-        })
-        .then(stream => {
-            document.getElementById('video').srcObject = stream;
-        })
-        .catch(() => {
-            const err = document.getElementById('camera-error');
-            if (err) err.style.display = 'flex';
-        });
-
-    function captureAndSubmit() {
-        const video = document.getElementById('video');
-        const canvas = document.getElementById('canvas');
-        const btn = document.getElementById('btn-absen');
-
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
-        canvas.getContext('2d').drawImage(video, 0, 0);
-
-        document.getElementById('image-masuk').value = canvas.toDataURL('image/png');
-
-        btn.disabled = true;
-        btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation: spin .7s linear infinite"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.18-4.5"/></svg> Memproses...`;
-
-        document.getElementById('form-masuk').submit();
-    }
 </script>
 @endpush
 
