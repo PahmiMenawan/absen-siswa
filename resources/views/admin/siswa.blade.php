@@ -3,7 +3,10 @@
 
 @section('topbar-actions')
 <button onclick="openAddModal()" class="btn btn-primary" style="gap: .4rem;">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19" />
+        <line x1="5" y1="12" x2="19" y2="12" />
+    </svg>
     Tambah Pengguna
 </button>
 @endsection
@@ -14,7 +17,12 @@
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
     <div class="card" style="display: flex; align-items: center; gap: .875rem;">
         <div style="width: 42px; height: 42px; border-radius: 10px; background: #EEF2FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4338CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4338CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
         </div>
         <div>
             <div style="font-size: 1.5rem; font-weight: 800; color: var(--navy); line-height: 1;">{{ $siswa->count() }}</div>
@@ -23,7 +31,10 @@
     </div>
     <div class="card" style="display: flex; align-items: center; gap: .875rem;">
         <div style="width: 42px; height: 42px; border-radius: 10px; background: #DCFCE7; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+            </svg>
         </div>
         <div>
             <div style="font-size: 1.5rem; font-weight: 800; color: var(--navy); line-height: 1;">{{ $admin->count() }}</div>
@@ -32,7 +43,12 @@
     </div>
     <div class="card" style="display: flex; align-items: center; gap: .875rem;">
         <div style="width: 42px; height: 42px; border-radius: 10px; background: #FEF3C7; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
         </div>
         <div>
             <div style="font-size: 1.5rem; font-weight: 800; color: var(--navy); line-height: 1;">{{ $siswa->count() + $admin->count() }}</div>
@@ -80,13 +96,22 @@
                     <td style="text-align: center;">
                         <div style="display: inline-flex; gap: .375rem;">
                             <a href="/admin/siswa/{{ $s->id }}/edit" class="btn btn-outline" style="padding: .375rem .75rem; font-size: .8125rem; height: auto;">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                </svg>
                                 Edit
                             </a>
                             <form method="POST" action="/admin/siswa/{{ $s->id }}" onsubmit="return confirmDelete('{{ $s->name }}')">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="btn btn-danger" style="padding: .375rem .75rem; font-size: .8125rem; height: auto;">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="3 6 5 6 21 6" />
+                                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                                        <path d="M10 11v6" />
+                                        <path d="M14 11v6" />
+                                        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                                    </svg>
                                     Hapus
                                 </button>
                             </form>
@@ -96,7 +121,10 @@
                 @empty
                 <tr>
                     <td colspan="5" style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin: 0 auto .625rem; display: block; opacity: .35;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin: 0 auto .625rem; display: block; opacity: .35;">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                        </svg>
                         <div style="font-weight: 700; color: var(--text);">Belum ada siswa</div>
                         <div style="font-size: .875rem;">Tambah siswa dengan tombol di atas.</div>
                     </td>
@@ -138,7 +166,7 @@
                             <div>
                                 <div style="font-weight: 700; color: var(--navy);">{{ $a->name }}</div>
                                 @if($a->id === auth()->id())
-                                    <div style="font-size: .7rem; color: var(--teal); font-weight: 700;">Anda</div>
+                                <div style="font-size: .7rem; color: var(--teal); font-weight: 700;">Anda</div>
                                 @endif
                             </div>
                         </div>
@@ -147,20 +175,32 @@
                     <td style="text-align: center;">
                         <div style="display: inline-flex; gap: .375rem;">
                             <a href="/admin/siswa/{{ $a->id }}/edit" class="btn btn-outline" style="padding: .375rem .75rem; font-size: .8125rem; height: auto;">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                </svg>
                                 Edit
                             </a>
                             @if($a->id !== auth()->id())
                             <form method="POST" action="/admin/siswa/{{ $a->id }}" onsubmit="return confirmDelete('{{ $a->name }}')">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="btn btn-danger" style="padding: .375rem .75rem; font-size: .8125rem; height: auto;">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="3 6 5 6 21 6" />
+                                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                                        <path d="M10 11v6" />
+                                        <path d="M14 11v6" />
+                                        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                                    </svg>
                                     Hapus
                                 </button>
                             </form>
                             @else
                             <button class="btn btn-outline" style="padding: .375rem .75rem; font-size: .8125rem; height: auto; opacity: .4;" disabled title="Tidak bisa hapus diri sendiri">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="3 6 5 6 21 6" />
+                                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                                </svg>
                                 Hapus
                             </button>
                             @endif
@@ -190,7 +230,10 @@
         <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;">
             <h3 style="color: var(--navy);">Tambah Pengguna</h3>
             <button onclick="closeAddModal()" style="background: none; border: none; cursor: pointer; color: var(--text-muted); padding: .25rem;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
             </button>
         </div>
 
@@ -218,7 +261,6 @@
                     <label class="form-label" for="add-name">Nama Lengkap</label>
                     <input class="form-input" type="text" id="add-name" name="name" placeholder="Nama lengkap" required>
                 </div>
-
                 {{-- SISWA-only fields --}}
                 <div id="siswa-fields">
                     <div class="form-group">
@@ -228,6 +270,13 @@
                     <div class="form-group">
                         <label class="form-label" for="add-tgl">Tanggal Lahir</label>
                         <input class="form-input" type="date" id="add-tgl" name="tanggal_lahir" max="{{ now()->toDateString() }}">
+                    </div>
+
+                    {{-- TAMBAHAN: Field Nomor Orang Tua --}}
+                    <div class="form-group">
+                        <label class="form-label" for="add-no_ortu">Nomor Orang Tua</label>
+                        <input class="form-input" type="tel" id="add-no_ortu" name="no_ortu" placeholder="62816xxxxxxxx" oninput="formatPhone(this)">
+                        <span style="font-size: .75rem; color: var(--text-muted); margin-top: .25rem; display: block;">Format 08xx akan otomatis diubah ke 628xx.</span>
                     </div>
                 </div>
 
@@ -249,7 +298,7 @@
                 <div class="alert alert-error" style="margin-bottom: 1rem;">
                     <div>
                         @foreach($errors->all() as $e)
-                            <div>{{ $e }}</div>
+                        <div>{{ $e }}</div>
                         @endforeach
                     </div>
                 </div>
@@ -267,10 +316,10 @@
 @push('scripts')
 <script>
     @if($errors->any())
-        document.addEventListener('DOMContentLoaded', () => openAddModal());
-        @if(old('role') === 'ADMIN')
-            document.addEventListener('DOMContentLoaded', () => switchRole('ADMIN'));
-        @endif
+    document.addEventListener('DOMContentLoaded', () => openAddModal());
+    @if(old('role') === 'ADMIN')
+    document.addEventListener('DOMContentLoaded', () => switchRole('ADMIN'));
+    @endif
     @endif
 
     function openAddModal() {
@@ -285,25 +334,25 @@
     function switchRole(role) {
         const siswaFields = document.getElementById('siswa-fields');
         const adminFields = document.getElementById('admin-fields');
-        const labelSiswa  = document.getElementById('label-siswa');
-        const labelAdmin  = document.getElementById('label-admin');
-        const nisInput    = document.getElementById('add-nis');
-        const tglInput    = document.getElementById('add-tgl');
-        const emailInput  = document.getElementById('add-email');
+        const labelSiswa = document.getElementById('label-siswa');
+        const labelAdmin = document.getElementById('label-admin');
+        const nisInput = document.getElementById('add-nis');
+        const tglInput = document.getElementById('add-tgl');
+        const emailInput = document.getElementById('add-email');
 
         if (role === 'SISWA') {
             siswaFields.style.display = 'block';
             adminFields.style.display = 'none';
-            nisInput.required   = true;
-            tglInput.required   = true;
+            nisInput.required = true;
+            tglInput.required = true;
             emailInput.required = false;
             labelSiswa.style.borderColor = 'var(--teal)';
             labelAdmin.style.borderColor = 'var(--border)';
         } else {
             siswaFields.style.display = 'none';
             adminFields.style.display = 'block';
-            nisInput.required   = false;
-            tglInput.required   = false;
+            nisInput.required = false;
+            tglInput.required = false;
             emailInput.required = true;
             labelSiswa.style.borderColor = 'var(--border)';
             labelAdmin.style.borderColor = 'var(--teal)';
@@ -312,6 +361,16 @@
 
     // Init on load
     switchRole('SISWA');
+
+    function formatPhone(input) {
+        let val = input.value.replace(/\D/g, '');
+
+        if (val.startsWith('0')) {
+            val = '62' + val.substring(1);
+        }
+
+        input.value = val;
+    }
 
     function confirmDelete(name) {
         return confirm(`Hapus "${name}"? Tindakan ini tidak bisa dibatalkan.`);

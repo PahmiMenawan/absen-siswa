@@ -27,6 +27,6 @@ return [
     |--------------------------------------------------------------------------
     | 1 = Senin ... 7 = Minggu (menggunakan Carbon::dayOfWeekIso)
     */
-    'hari_aktif' => [1, 2, 3, 4, 5], // Senin – Jumat
+    'hari_aktif' => [1, 2, 3, 4, 5, 6, 7], // Senin – Jumat
 
 ];

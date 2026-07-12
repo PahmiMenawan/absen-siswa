@@ -20,33 +20,43 @@ class SendAbsenNotification implements ShouldQueue
     public function __construct(
         public string $studentName,
         public string $time,
+        public ?string $parentPhoneNumber,
+        public string $status, // 'tepat waktu' | 'terlambat'
     ) {}
 
     public function handle(): void
     {
         $token = config('services.fonnte.token');
-        $adminNumber = config('services.fonnte.admin_number');
 
-        if (!$token || !$adminNumber) {
-            Log::warning('Fonnte token or admin number not configured, skipping WhatsApp notification.');
+        if (!$token) {
+            Log::warning('Fonnte token not configured, skipping WhatsApp notification.');
             return;
         }
 
+        if (!$this->parentPhoneNumber) {
+            Log::warning("No parent phone number on file for {$this->studentName}, skipping WhatsApp notification.");
+            return;
+        }
+
+        $statusLabel = strtolower($this->status) === 'terlambat' ? 'Terlambat' : 'Tepat Waktu';
+
         $message = "Presensi masuk baru:\n"
             . "Nama: {$this->studentName}\n"
-            . "Jam: {$this->time}";
+            . "Jam: {$this->time}\n"
+            . "Status: {$statusLabel}";
 
         $response = Http::withHeaders([
             'Authorization' => $token,
         ])->asForm()->post('https://api.fonnte.com/send', [
-            'target'  => $adminNumber,
+            'target'  => $this->parentPhoneNumber,
             'message' => $message,
         ]);
 
         if (!$response->successful()) {
             Log::error('Fonnte WhatsApp notification failed', [
-                'status' => $response->status(),
-                'body'   => $response->body(),
+                'student' => $this->studentName,
+                'status'  => $response->status(),
+                'body'    => $response->body(),
             ]);
         }
     }

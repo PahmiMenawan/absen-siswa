@@ -36,6 +36,7 @@ class AdminController extends Controller
             'nis'           => 'required_if:role,SISWA|nullable|string|max:20|unique:users,nis',
             'tanggal_lahir' => 'required_if:role,SISWA|nullable|date',
             'email'         => 'required_if:role,ADMIN|nullable|email|unique:users,email',
+            'no_ortu'      => 'required|string|min:8',
         ]);
 
         User::create([
@@ -45,6 +46,7 @@ class AdminController extends Controller
             'nis'           => $request->role === 'SISWA' ? $request->nis           : null,
             'tanggal_lahir' => $request->role === 'SISWA' ? $request->tanggal_lahir : null,
             'email'         => $request->role === 'ADMIN' ? $request->email         : null,
+            'parent_phone_number' => $request->no_ortu
         ]);
 
         return redirect('/admin/siswa')->with('success', 'Pengguna berhasil ditambahkan.');
@@ -63,6 +65,7 @@ class AdminController extends Controller
             'tanggal_lahir' => 'nullable|date',
             'email'         => ['nullable', 'email', Rule::unique('users', 'email')->ignore($user->id)],
             'password'      => 'nullable|string|min:8',
+            'no_ortu'      => 'nullable|string|min:8',
         ]);
 
         $data = [
@@ -70,6 +73,7 @@ class AdminController extends Controller
             'nis'           => $user->role === 'SISWA' ? $request->nis           : null,
             'tanggal_lahir' => $user->role === 'SISWA' ? $request->tanggal_lahir : null,
             'email'         => $user->role === 'ADMIN' ? $request->email         : null,
+            'parent_phone_number' => $request->no_ortu
         ];
 
         if ($request->filled('password')) {
