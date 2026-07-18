@@ -10,8 +10,44 @@ use Illuminate\Validation\Rule;
 
 class AdminController extends Controller
 {
-    // ── Presensi ───────────────────────────────────────────
+    public function dashboard()
+    {
+        $today = now()->toDateString();
 
+        $totalSiswa = User::where('role', 'SISWA')->count();
+
+        $presensiHariIni = Presensi::whereDate('tanggal', $today)->get();
+
+        $batas = config('presensi.batas_masuk', '07:30');
+        $terlambatHariIni = $presensiHariIni->filter(function ($d) use ($today, $batas) {
+            if (!$d->jam_masuk) return false;
+            $batasWaktu = \Carbon\Carbon::parse($today)->setTimeFromTimeString($batas);
+            return \Carbon\Carbon::parse($d->jam_masuk)->gt($batasWaktu);
+        })->count();
+
+        $hadirHariIni = $presensiHariIni->whereNotNull('jam_masuk')->count() - $terlambatHariIni;
+        $belumAbsenHariIni = $totalSiswa - $presensiHariIni->whereNotNull('jam_masuk')->count();
+
+        $persentaseKehadiran = $totalSiswa > 0
+            ? round(($presensiHariIni->whereNotNull('jam_masuk')->count() / $totalSiswa) * 100)
+            : 0;
+
+        $presensiTerbaru = Presensi::with('user')
+            ->whereNotNull('jam_masuk')
+            ->orderByDesc('jam_masuk')
+            ->limit(8)
+            ->get();
+
+        return view('admin.dashboard', compact(
+            'totalSiswa',
+            'hadirHariIni',
+            'terlambatHariIni',
+            'belumAbsenHariIni',
+            'persentaseKehadiran',
+            'presensiTerbaru'
+        ));
+    }
+    // ── Presensi ───────────────────────────────────────────
     public function presensiIndex()
     {
         $data = Presensi::with('user')->latest()->get();

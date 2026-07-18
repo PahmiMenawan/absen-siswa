@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Setup Koneksi Server</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 24px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        #status {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .ok {
+            color: green;
+        }
+
+        .fail {
+            color: red;
+        }
+
+        .testing {
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Hubungkan ke Server Sekolah</h2>
+    <p>Masukkan alamat IP dan port server dari admin/guru.</p>
+    <input id="serverInput" placeholder="192.168.1.50:8000" />
+    <button id="testBtn">Test Koneksi</button>
+    <button id="connectBtn" disabled>Hubungkan</button>
+    <div id="status"></div>
+
+    <script>
+        const { Preferences } = Capacitor.Plugins;
+
+        const input = document.getElementById('serverInput');
+        const status = document.getElementById('status');
+        const testBtn = document.getElementById('testBtn');
+        const connectBtn = document.getElementById('connectBtn');
+
+        Preferences.get({ key: 'server_url' }).then(({ value }) => {
+            if (value) input.value = value.replace('http://', '');
+        });
+
+        function normalizeUrl(raw) {
+            raw = raw.trim();
+            if (!raw.startsWith('http://') && !raw.startsWith('https://')) {
+                raw = 'http://' + raw;
+            }
+            return raw.replace(/\/$/, '');
+        }
+
+        async function testConnection(url) {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 4000);
+            try {
+                const res = await fetch(url + '/api/ping', { method: 'GET', signal: controller.signal });
+                clearTimeout(timeout);
+                if (!res.ok) return false;
+                const data = await res.json();
+                return data.status === 'ok';
+            } catch (err) {
+                clearTimeout(timeout);
+                return false;
+            }
+        }
+
+        testBtn.addEventListener('click', async () => {
+            const url = normalizeUrl(input.value);
+            if (!url || url === 'http://') {
+                status.textContent = 'Masukkan alamat server terlebih dahulu.';
+                status.className = 'fail';
+                return;
+            }
+            status.textContent = 'Menguji koneksi...';
+            status.className = 'testing';
+            connectBtn.disabled = true;
+
+            const success = await testConnection(url);
+
+            if (success) {
+                status.textContent = '✅ Berhasil terhubung ke server!';
+                status.className = 'ok';
+                connectBtn.disabled = false;
+                connectBtn.dataset.url = url;
+            } else {
+                status.textContent = '❌ Tidak dapat terhubung. Periksa IP, port, dan pastikan HP terhubung ke WiFi sekolah.';
+                status.className = 'fail';
+                connectBtn.disabled = true;
+            }
+        });
+
+        connectBtn.addEventListener('click', async () => {
+            const url = connectBtn.dataset.url;
+            await Preferences.set({ key: 'server_url', value: url });
+            window.location.href = url + '/login/siswa';
+        });
+    </script>
+</body>
+
+</html>

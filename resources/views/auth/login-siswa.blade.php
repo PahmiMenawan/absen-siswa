@@ -49,6 +49,10 @@
         Masuk
     </button>
 
+    <a href="/register/siswa" class="btn btn-outline btn-full" style="margin-top: .625rem; height: 48px; font-size: 1rem;">
+        Daftar Akun Baru
+    </a>
+
 </form>
 
 @push('scripts')

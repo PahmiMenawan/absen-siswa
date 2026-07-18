@@ -38,7 +38,7 @@ $sudahAbsen = $presensi && $presensi->jam_masuk;
         <span class="badge {{ $terlambat ? 'badge-warning' : 'badge-success' }}">
             {{ $terlambat ? '⚠ Terlambat' : '✓ Tepat Waktu' }}
         </span>
-       @elseif(!$isHariAktif)
+        @elseif(!$isHariAktif)
         <span class="badge badge-neutral">Hari Libur</span>
         @else
         <span class="badge badge-neutral">Belum Absen</span>
@@ -75,28 +75,21 @@ $sudahAbsen = $presensi && $presensi->jam_masuk;
         <span style="font-size: .75rem; color: var(--text-muted); margin-left: auto;">Pastikan wajah terlihat jelas</span>
     </div>
 
-    <div style="position: relative; background: #0a0a0a; aspect-ratio: 4/3; width: 100%;">
-        <video id="video" autoplay playsinline style="width: 100%; height: 100%; object-fit: cover; display: block;"></video>
-        <canvas id="canvas" style="display: none;"></canvas>
-
-        {{-- Corner guides --}}
-        <div style="position: absolute; inset: 16px; pointer-events: none;">
-            <div style="position: absolute; top: 0; left: 0; width: 28px; height: 28px; border-top: 3px solid var(--teal); border-left: 3px solid var(--teal); border-radius: 3px 0 0 0;"></div>
-            <div style="position: absolute; top: 0; right: 0; width: 28px; height: 28px; border-top: 3px solid var(--teal); border-right: 3px solid var(--teal); border-radius: 0 3px 0 0;"></div>
-            <div style="position: absolute; bottom: 0; left: 0; width: 28px; height: 28px; border-bottom: 3px solid var(--teal); border-left: 3px solid var(--teal); border-radius: 0 0 0 3px;"></div>
-            <div style="position: absolute; bottom: 0; right: 0; width: 28px; height: 28px; border-bottom: 3px solid var(--teal); border-right: 3px solid var(--teal); border-radius: 0 0 3px 0;"></div>
-        </div>
-
-        <div id="camera-error" style="display: none; position: absolute; inset: 0; background: #111; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.5">
-                <path d="M23 7l-7 5 7 5V7z" />
-                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-                <line x1="1" y1="1" x2="23" y2="23" stroke="#ef4444" />
-            </svg>
-            <span style="color: #ef4444; font-size: .875rem; font-weight: 700;">Kamera tidak dapat diakses</span>
-            <span style="color: rgba(255,255,255,.4); font-size: .75rem;">Izinkan akses kamera di browser</span>
-        </div>
+    {{-- Camera opens natively via Capacitor when the button is tapped — no live preview needed --}}
+    <div id="camera-container" style="position: relative; width: 100%; aspect-ratio: 3/4; background: #000; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <video id="video" autoplay playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
     </div>
+
+    <div id="camera-error" style="display: none; padding: 1.5rem 1.125rem; background: #fef2f2; flex-direction: column; align-items: center; gap: .5rem; text-align: center;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.5">
+            <path d="M23 7l-7 5 7 5V7z" />
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+            <line x1="1" y1="1" x2="23" y2="23" stroke="#ef4444" />
+        </svg>
+        <span style="color: #ef4444; font-size: .875rem; font-weight: 700;">Kamera tidak dapat diakses</span>
+        <span style="color: var(--text-muted); font-size: .75rem;"></span>
+    </div>
+
     <div style="padding: 1rem 1.125rem;">
         <form id="form-masuk" action="{{ route('presensi.masuk') }}" method="POST">
             @csrf
@@ -120,9 +113,6 @@ $sudahAbsen = $presensi && $presensi->jam_masuk;
         </form>
     </div>
 </div>
-
-{{-- Hidden form for the actual submit (image captured before modal opens) --}}
-
 @elseif($sudahAbsen)
 <div class="card" style="text-align: center; padding: 2rem 1.25rem; margin-bottom: 1rem;">
     <div style="width: 64px; height: 64px; border-radius: 50%; background: #DCFCE7; display: flex; align-items: center; justify-content: center; margin: 0 auto .875rem;">

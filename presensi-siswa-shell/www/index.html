@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script>
+(function() {
+    function showError(title, detail) {
+        let box = document.getElementById('__debug_overlay');
+        if (!box) {
+            box = document.createElement('div');
+            box.id = '__debug_overlay';
+            box.style.cssText = 'position:fixed;bottom:0;left:0;right:0;max-height:50%;overflow:auto;background:#1a1a1a;color:#0f0;font-family:monospace;font-size:11px;padding:8px;z-index:999999;white-space:pre-wrap;border-top:2px solid red;';
+            document.body.appendChild(box);
+        }
+        const entry = document.createElement('div');
+        entry.style.cssText = 'margin-bottom:8px;border-bottom:1px solid #444;padding-bottom:8px;';
+        entry.textContent = title + '\n' + detail;
+        box.appendChild(entry);
+    }
+
+    window.addEventListener('error', function(e) {
+        showError('ERROR: ' + e.message, (e.error && e.error.stack) ? e.error.stack : (e.filename + ':' + e.lineno));
+    });
+
+    window.addEventListener('unhandledrejection', function(e) {
+        showError('UNHANDLED PROMISE REJECTION:', (e.reason && e.reason.stack) ? e.reason.stack : String(e.reason));
+    });
+})();
+</script>
+  <meta charset="UTF-8">
+  <title>Presensi Siswa</title>
+</head>
+<body>
+  <script>
+    async function boot() {
+      const { Preferences } = Capacitor.Plugins;
+      const { value } = await Preferences.get({ key: 'server_url' });
+      if (value) {
+        const target = value + '/login/siswa';
+        if (window.Capacitor?.isNativePlatform?.()) {
+          await Capacitor.Plugins.NativeNav.loadUrl({ url: target });
+        } else {
+          window.location.href = target;
+        }
+      } else {
+        window.location.href = 'setup.html';
+      }
+    }
+    boot();
+
+  </script>
+</body>
+</html>
